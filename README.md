@@ -42,8 +42,12 @@ Needs JDK 17, Gradle 8.9 and the Android SDK (platform 35): `gradle assembleDebu
 
 If it saves you some logins, you can send a tip 🙏
 
-- 🇮🇳 **In India:** UPI to **ravi0101@kotakbank**
+- 🇮🇳 **In India:** scan the code, or pay UPI ID **ravi0101@kotakbank**
 - 🌍 **Outside India:** [paypal.me/ravisaini0101](https://paypal.me/ravisaini0101)
+
+<img src="docs/upi-qr.png" alt="UPI QR code to pay Ravi Saini" width="240">
+
+Made by Ravi Saini.
 
 ## License
 

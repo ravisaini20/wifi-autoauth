@@ -17,6 +17,8 @@ import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.text.InputType;
+import android.view.Gravity;
+import android.widget.ImageView;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -145,6 +147,15 @@ public class MainActivity extends Activity {
         column = page;
         card("\u2615 Like the app? Buy me a coffee!");
         label("If it saves you some logins, a small tip keeps it going \uD83D\uDE4F");
+        ImageView qr = new ImageView(this);
+        qr.setImageResource(R.drawable.upi_qr);
+        qr.setAdjustViewBounds(true);
+        qr.setContentDescription("UPI QR code to pay Ravi Saini");
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(220), dp(220));
+        size.gravity = Gravity.CENTER_HORIZONTAL;
+        size.topMargin = dp(12);
+        column.addView(qr, size);
+        label("Scan with any UPI app \u2022 Ravi Saini");
         primary(button("\uD83C\uDDEE\uD83C\uDDF3 Tip by UPI", v -> payByUpi()));
         button("\uD83D\uDCCB Copy UPI ID: " + UPI_ID, v -> copyUpi("UPI ID copied \uD83D\uDC9B"));
         if (!PAYPAL_LINK.isEmpty()) {
@@ -265,7 +276,7 @@ public class MainActivity extends Activity {
     private void payByUpi() {
         Uri uri = Uri.parse("upi://pay").buildUpon()
                 .appendQueryParameter("pa", UPI_ID)
-                .appendQueryParameter("pn", "GAuth WiFi")
+                .appendQueryParameter("pn", "Ravi Saini")
                 .appendQueryParameter("tn", "Coffee")
                 .appendQueryParameter("cu", "INR")
                 .build();
