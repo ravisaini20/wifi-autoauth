@@ -32,7 +32,7 @@ import java.util.Locale;
 public class MainActivity extends Activity {
     private static final String UPI_ID = "ravi0101@kotakbank";
     // Your PayPal.Me link. The PayPal button stays hidden while this is empty.
-    private static final String PAYPAL_LINK = "";
+    private static final String PAYPAL_LINK = "https://paypal.me/ravisaini0101";
 
     private static final int BLUE = 0xFF2F71B2, INK = 0xFF1F2A37, PAGE = 0xFFF2F5FA;
 

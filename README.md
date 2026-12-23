@@ -40,7 +40,10 @@ Needs JDK 17, Gradle 8.9 and the Android SDK (platform 35): `gradle assembleDebu
 
 ## ☕ Like the app? Buy me a coffee
 
-If it saves you some logins, you can send a tip by UPI to **ravi0101@kotakbank** 🙏
+If it saves you some logins, you can send a tip 🙏
+
+- 🇮🇳 **In India:** UPI to **ravi0101@kotakbank**
+- 🌍 **Outside India:** [paypal.me/ravisaini0101](https://paypal.me/ravisaini0101)
 
 ## License
 
