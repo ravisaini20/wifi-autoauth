@@ -20,6 +20,10 @@ public class ParserTest {
                 .endsWith("fgtauth?77ab"), "login url");
         check(PortalPage.loginUrl(base, "https://login.example.edu.evil.com:1003/fgtauth?1") == null, "foreign host");
         check(PortalPage.keepaliveUrl(base, "x=\"" + base + "keepalive?0f1\"") != null, "keepalive");
+        check("https://fw.example.org:1003/".equals(PortalPage.detect(
+                "window.location=\"https://fw.example.org:1003/fgtauth?0a1b\";")), "detect");
+        check(PortalPage.detect("http://fw.example.org:1003/fgtauth?0a") == null, "detect needs https");
+        check(PortalPage.detect("<a href=\"https://example.org/\">") == null, "not a portal");
         check(Schedule.inside(600, 480, 1320) && !Schedule.inside(1380, 480, 1320), "day window");
         check(Schedule.inside(60, 1320, 360) && !Schedule.inside(720, 1320, 360), "night window");
         check(Schedule.minutesUntil(1380, 480) == 540, "minutes");

@@ -18,7 +18,8 @@ Download `GauthWifi.apk` from the Releases page and open it on your phone (Andro
 
 ## Set up
 
-1. **Portal address:** the server shown on your login page, for example `login.example.edu:1003`.
+1. Connect to the Wi-Fi while signed out and open the app. It finds the **portal address** itself;
+   check that it is your institute's. You can also type it.
 2. Enter your username and password, then tap **Save & start**.
 3. Tap **Allow running in background**. On Samsung, also add the app to *Never sleeping apps*.
 

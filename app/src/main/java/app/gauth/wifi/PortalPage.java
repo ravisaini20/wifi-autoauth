@@ -28,6 +28,12 @@ public final class PortalPage {
         }
     }
 
+    /** The portal named by a FortiGate redirect, as "https://host:port/", or null. */
+    public static String detect(String text) {
+        String link = first("https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?/fgtauth\\?[0-9A-Za-z]+", text);
+        return link == null ? null : base(link);
+    }
+
     // Only the server the user entered is ever trusted with the password.
     public static String loginUrl(String base, String text) {
         return first(Pattern.quote(base) + "(?:fgtauth|login)\\?[0-9A-Za-z]*", text);

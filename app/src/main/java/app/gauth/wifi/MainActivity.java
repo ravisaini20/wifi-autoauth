@@ -26,6 +26,7 @@ import java.util.Locale;
 public class MainActivity extends Activity {
     private LinearLayout column;
     private TextView log;
+    private EditText portal;
     private int start, end;
     // Kept in a field: Android only holds a weak reference to preference listeners.
     private final SharedPreferences.OnSharedPreferenceChangeListener listener =
@@ -44,9 +45,10 @@ public class MainActivity extends Activity {
         column.setPadding(pad, pad, pad, pad);
 
         label("Portal address (from your login page)");
-        EditText portal = field(p.getString("portal", ""), InputType.TYPE_CLASS_TEXT
+        portal = field(p.getString("portal", ""), InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_VARIATION_URI);
-        portal.setHint("login.example.edu:1003");
+        portal.setHint("Found automatically when signed out");
+        button("Find my portal", v -> findPortal(true));
         label("Wi-Fi username");
         EditText user = field(p.getString("user", ""), InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
@@ -72,7 +74,7 @@ public class MainActivity extends Activity {
             String secret = password.getText().toString();
             String base = PortalPage.base(portal.getText().toString());
             if (base == null) {
-                toast("Enter the portal address, for example login.example.edu:1003");
+                findPortal(true);
                 return;
             }
             if (name.isEmpty() || (secret.isEmpty() && !p.contains("secret"))) {
@@ -135,6 +137,7 @@ public class MainActivity extends Activity {
         super.onResume();
         Prefs.get(this).registerOnSharedPreferenceChangeListener(listener);
         showLog();
+        if (portal.getText().length() == 0) findPortal(false);
         if (Prefs.get(this).getBoolean("enabled", false)) LoginService.start(this);
     }
 
@@ -142,6 +145,22 @@ public class MainActivity extends Activity {
     protected void onPause() {
         Prefs.get(this).unregisterOnSharedPreferenceChangeListener(listener);
         super.onPause();
+    }
+
+    /** Fills in the address. The user still has to check it and press Save & start. */
+    private void findPortal(boolean tellIfMissing) {
+        new Thread(() -> {
+            String found = Portal.detect(getApplicationContext());
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                if (found != null) {
+                    portal.setText(found);
+                    toast("Found " + found + "\nCheck it is your institute's, then press Save & start");
+                } else if (tellIfMissing) {
+                    toast("No login page found. Connect to the Wi-Fi while signed out, or type the address");
+                }
+            });
+        }).start();
     }
 
     private void showLog() {

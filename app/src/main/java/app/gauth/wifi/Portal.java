@@ -78,6 +78,18 @@ final class Portal {
         }
     }
 
+    /** Reads the portal address from the redirect. Sends nothing; works only while signed out. */
+    static String detect(Context c) {
+        Network wifi = wifi(c);
+        if (wifi == null) return null;
+        try {
+            Reply probe = request(wifi, PROBE, null);
+            return PortalPage.detect(probe.location + " " + probe.body);
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
     private static Network wifi(Context c) {
         ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
         for (Network n : cm.getAllNetworks()) {
