@@ -132,7 +132,7 @@ public class LoginService extends Service {
                 new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, "status")
                 .setSmallIcon(R.drawable.icon)
-                .setContentTitle("GAuth WiFi")
+                .setContentTitle("WiFi AutoAuth")
                 .setContentText(text)
                 .setContentIntent(open)
                 .setOngoing(true)

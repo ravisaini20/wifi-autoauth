@@ -14,7 +14,7 @@
     <application
         android:allowBackup="false"
         android:icon="@drawable/icon"
-        android:label="GAuth WiFi"
+        android:label="WiFi AutoAuth"
         android:networkSecurityConfig="@xml/network_security"
         android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">

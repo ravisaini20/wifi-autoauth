@@ -1,4 +1,4 @@
-# 📶 GAuth WiFi
+# 📶 WiFi AutoAuth
 
 An Android app for institutes and universities whose firewall asks you to sign in through a
 FortiGate "magic" link (`https://your-portal:1003/fgtauth?...`). It signs you back in after
@@ -14,7 +14,7 @@ So far it has been tested on three big (medical, research, engineering) campuses
 
 ## Install
 
-Download `GauthWifi.apk` from the Releases page and open it on your phone (Android 10 or newer).
+**[⬇️ Download WiFiAutoAuth.apk](https://github.com/ravisaini20/wifi-autoauth/releases/latest/download/WiFiAutoAuth.apk)**, then open it on your phone (Android 10 or newer).
 
 ## Set up
 

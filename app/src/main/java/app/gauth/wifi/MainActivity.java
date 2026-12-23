@@ -245,7 +245,7 @@ public class MainActivity extends Activity {
         h.setOrientation(LinearLayout.VERTICAL);
         h.setPadding(dp(20), dp(22), dp(20), dp(22));
         h.setBackground(rounded(24, 0xFF1E4F91, 0xFF2F9BD6));
-        h.addView(text("\uD83D\uDCF6 GAuth WiFi", 28, Color.WHITE, "sans-serif-black"));
+        h.addView(text("\uD83D\uDCF6 WiFi AutoAuth", 28, Color.WHITE, "sans-serif-black"));
         h.addView(text("Sign in once. Stay online. \u2728", 15, 0xFFE3F2FD, "sans-serif-light"));
         column.addView(h, row(0));
     }
