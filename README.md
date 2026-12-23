@@ -5,7 +5,7 @@ FortiGate "magic" link (`https://your-portal:1003/fgtauth?...`). It signs you ba
 the network logs you out.
 
 If your login page link looks like that, this app is made for your network.
-So far it has been tested on one campus.
+So far it has been tested on three big (medical, research, engineering) campuses.
 
 - Signs in when Wi-Fi connects, then checks at the interval you choose
 - Optional active hours
@@ -15,7 +15,6 @@ So far it has been tested on one campus.
 ## Install
 
 Download `GauthWifi.apk` from the Releases page and open it on your phone (Android 10 or newer).
-Samsung phones may need Auto Blocker turned off for the install.
 
 ## Set up
 
@@ -32,7 +31,6 @@ portal address you entered. After two rejected sign-ins the app stops trying.
 
 ## Limits
 
-Tested on one campus network with a Samsung Galaxy M35. Other FortiGate setups may differ.
 Use it only with your own account and where your network's rules allow automatic sign-in.
 
 ## Build
