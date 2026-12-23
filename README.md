@@ -56,7 +56,7 @@ limit set by the network administrator. The app signs you in again.
 
 **Does it work with the screen off?** Yes, once you allow it to run in the background.
 
-**Does it work with Sophos, Cyberoam or other firewalls?** No, only FortiGate.
+**Does it work with Sophos, Cyberoam or other firewalls?** Not sure.
 
 ## Limits
 
