@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.gauth.wifi'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.gauth.wifi'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    // The signing key stays outside the project so it is never published.
+    def keyFile = file("${System.getProperty('user.home')}/android-tools/gauth-signing.properties")
+    if (keyFile.exists()) {
+        def key = new Properties()
+        keyFile.withInputStream { key.load(it) }
+        signingConfigs {
+            release {
+                storeFile file(key.storeFile)
+                storePassword key.password
+                keyAlias 'gauth'
+                keyPassword key.password
+            }
+        }
+        buildTypes { release { signingConfig signingConfigs.release } }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
