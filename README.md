@@ -1,11 +1,25 @@
-# 📶 WiFi AutoAuth
+# 📶 WiFi AutoAuth: FortiGate firewall auto login app for Android
 
-An Android app for institutes and universities whose firewall asks you to sign in through a
-FortiGate "magic" link (`https://your-portal:1003/fgtauth?...`). It signs you back in after
-the network logs you out.
+**Auto login to your campus Wi-Fi firewall** (FortiGate / Fortinet "Firewall Authentication"
+captive portal, `fgtauth`). Stop typing your username and password every time the network
+logs you out.
 
-If your login page link looks like that, this app is made for your network.
+**[⬇️ Download the APK](https://github.com/ravisaini20/wifi-autoauth/releases/latest/download/WiFiAutoAuth.apk)** · Free · Open source · Android 10+
+
+## Is this for my institute?
+
+It is for students, PhD scholars, faculty and staff at any institute or university whose
+Wi-Fi login page is a FortiGate firewall. That can include IITs, NITs, IIITs, AIIMS, CSIR labs,
+ICMR institutes, IISERs, central and state universities, colleges, hostels and offices.
+
+Check your login page. This app is made for it if the address looks like this:
+
+`https://<your-portal>:1003/fgtauth?<random code>`
+
 So far it has been tested on three big (medical, research, engineering) campuses.
+This is an independent project, not affiliated with or endorsed by Fortinet or any institute.
+
+## Features
 
 - ⚡ Signs in when Wi-Fi connects, then checks at the interval you choose
 - ⏰ Optional active hours
@@ -25,10 +39,24 @@ So far it has been tested on three big (medical, research, engineering) campuses
 
 Android may stretch the check interval to 10-15 minutes while the phone is in deep sleep.
 
-## Your password
+## 🔒 Privacy: your login stays between your phone and your firewall
 
-It is encrypted with a key held in the Android Keystore and sent only over HTTPS, only to the
-portal address you entered. After two rejected sign-ins the app stops trying.
+There is no developer server, account, analytics or ads. Your password is stored encrypted on
+your phone (Android Keystore) and sent only over HTTPS, only to the portal you confirmed.
+To check whether you are online, the app requests Google's standard connectivity test page,
+which carries no login details. After two rejected sign-ins the app stops trying.
+
+## FAQ
+
+**How do I auto login to a FortiGate captive portal on Android?** Install the app while connected
+to your campus Wi-Fi, confirm the portal address it finds, enter your login and tap *Save & start*.
+
+**Why does my college Wi-Fi keep logging me out?** FortiGate firewalls end sessions after a time
+limit set by the network administrator. The app signs you in again.
+
+**Does it work with the screen off?** Yes, once you allow it to run in the background.
+
+**Does it work with Sophos, Cyberoam or other firewalls?** No, only FortiGate.
 
 ## Limits
 
