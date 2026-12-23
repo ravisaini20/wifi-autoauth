@@ -2,6 +2,12 @@ package app.gauth.wifi;
 
 import android.Manifest;
 import android.app.Activity;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.Typeface;
+import android.graphics.Color;
+import android.content.ClipboardManager;
+import android.content.ClipData;
+import android.content.ActivityNotFoundException;
 import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -24,6 +30,12 @@ import java.util.Locale;
 
 /** The single settings screen. */
 public class MainActivity extends Activity {
+    private static final String UPI_ID = "ravi0101@kotakbank";
+    // Your PayPal.Me link. The PayPal button stays hidden while this is empty.
+    private static final String PAYPAL_LINK = "";
+
+    private static final int BLUE = 0xFF2F71B2, INK = 0xFF1F2A37, PAGE = 0xFFF2F5FA;
+
     private LinearLayout column;
     private TextView log;
     private EditText portal;
@@ -41,14 +53,16 @@ public class MainActivity extends Activity {
 
         column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (20 * getResources().getDisplayMetrics().density);
-        column.setPadding(pad, pad, pad, pad);
+        column.setPadding(dp(16), dp(16), dp(16), dp(24));
+        LinearLayout page = column;
 
+        header();
+        card("\uD83D\uDD10 Your login");
         label("Portal address (from your login page)");
         portal = field(p.getString("portal", ""), InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_VARIATION_URI);
         portal.setHint("Found automatically when signed out");
-        button("Find my portal", v -> findPortal(true));
+        button("\uD83D\uDD0E Find my portal", v -> findPortal(true));
         label("Wi-Fi username");
         EditText user = field(p.getString("user", ""), InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
@@ -62,6 +76,8 @@ public class MainActivity extends Activity {
         EditText interval = field(String.valueOf(p.getInt("interval", 5)),
                 InputType.TYPE_CLASS_NUMBER);
 
+        column = page;
+        card("\u23F0 Schedule");
         CheckBox window = new CheckBox(this);
         window.setText("Only during these hours");
         window.setChecked(p.getBoolean("window", false));
@@ -69,7 +85,8 @@ public class MainActivity extends Activity {
         timeButton("From", true);
         timeButton("Until", false);
 
-        button("Save & start", v -> {
+        column = page;
+        primary(button("\uD83D\uDE80 Save & start", v -> {
             String name = user.getText().toString().trim();
             String secret = password.getText().toString();
             String base = PortalPage.base(portal.getText().toString());
@@ -101,14 +118,14 @@ public class MainActivity extends Activity {
             password.setText("");
             password.setHint("Saved (leave empty to keep)");
             LoginService.start(this);
-            toast("Started");
-        });
-        button("Stop", v -> {
+            toast("Started \u2705");
+        }));
+        button("\u23F9 Stop", v -> {
             p.edit().putBoolean("enabled", false).apply();
             LoginService.stop(this);
             Prefs.log(this, "Stopped");
         });
-        button("Allow running in background", v -> {
+        button("\uD83D\uDD0B Allow running in background", v -> {
             if (getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName())) {
                 toast("Already allowed");
                 return;
@@ -117,13 +134,27 @@ public class MainActivity extends Activity {
                     Uri.parse("package:" + getPackageName())));
         });
 
-        label("Activity");
+        column = page;
+        card("\uD83D\uDCCB Activity");
         log = new TextView(this);
         log.setTextIsSelectable(true);
+        log.setTextSize(13);
+        log.setTextColor(INK);
         column.addView(log);
+
+        column = page;
+        card("\u2615 Like the app? Buy me a coffee!");
+        label("If it saves you some logins, a small tip keeps it going \uD83D\uDE4F");
+        primary(button("\uD83C\uDDEE\uD83C\uDDF3 Tip by UPI", v -> payByUpi()));
+        button("\uD83D\uDCCB Copy UPI ID: " + UPI_ID, v -> copyUpi("UPI ID copied \uD83D\uDC9B"));
+        if (!PAYPAL_LINK.isEmpty()) {
+            button("\uD83C\uDF0D Tip by PayPal (outside India)", v -> open(PAYPAL_LINK));
+        }
+        column = page;
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFitsSystemWindows(true);
+        scroll.setBackgroundColor(PAGE);
         scroll.addView(column);
         setContentView(scroll);
 
@@ -167,11 +198,96 @@ public class MainActivity extends Activity {
         log.setText(Prefs.get(this).getString("log", "Nothing yet"));
     }
 
-    private void label(String text) {
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density);
+    }
+
+    private GradientDrawable rounded(int radius, int... colors) {
+        GradientDrawable d = new GradientDrawable();
+        if (colors.length == 1) d.setColor(colors[0]);
+        else {
+            d.setOrientation(GradientDrawable.Orientation.TL_BR);
+            d.setColors(colors);
+        }
+        d.setCornerRadius(dp(radius));
+        return d;
+    }
+
+    private static LinearLayout.LayoutParams row(int top) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        p.topMargin = top;
+        return p;
+    }
+
+    private TextView text(String value, int size, int color, String font) {
         TextView t = new TextView(this);
-        t.setText(text);
-        t.setPadding(0, 24, 0, 0);
+        t.setText(value);
+        t.setTextSize(size);
+        t.setTextColor(color);
+        t.setTypeface(Typeface.create(font, Typeface.NORMAL));
+        return t;
+    }
+
+    private void header() {
+        LinearLayout h = new LinearLayout(this);
+        h.setOrientation(LinearLayout.VERTICAL);
+        h.setPadding(dp(20), dp(22), dp(20), dp(22));
+        h.setBackground(rounded(24, 0xFF1E4F91, 0xFF2F9BD6));
+        h.addView(text("\uD83D\uDCF6 GAuth WiFi", 28, Color.WHITE, "sans-serif-black"));
+        h.addView(text("Sign in once. Stay online. \u2728", 15, 0xFFE3F2FD, "sans-serif-light"));
+        column.addView(h, row(0));
+    }
+
+    /** Starts a white card; views added after this go inside it. */
+    private void card(String title) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(16), dp(14), dp(16), dp(16));
+        box.setBackground(rounded(18, Color.WHITE));
+        box.setElevation(dp(2));
+        column.addView(box, row(dp(14)));
+        box.addView(text(title, 18, BLUE, "sans-serif-medium"));
+        column = box;
+    }
+
+    private void label(String value) {
+        TextView t = text(value, 14, 0xFF5F6B7A, "sans-serif");
+        t.setPadding(0, dp(10), 0, 0);
         column.addView(t);
+    }
+
+    private void primary(Button b) {
+        b.setBackground(rounded(14, BLUE));
+        b.setTextColor(Color.WHITE);
+    }
+
+    private void payByUpi() {
+        Uri uri = Uri.parse("upi://pay").buildUpon()
+                .appendQueryParameter("pa", UPI_ID)
+                .appendQueryParameter("pn", "GAuth WiFi")
+                .appendQueryParameter("tn", "Coffee")
+                .appendQueryParameter("cu", "INR")
+                .build();
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (ActivityNotFoundException e) {
+            copyUpi("No UPI app found, so the UPI ID was copied");
+        }
+    }
+
+    private void copyUpi(String message) {
+        getSystemService(ClipboardManager.class)
+                .setPrimaryClip(ClipData.newPlainText("UPI ID", UPI_ID));
+        toast(message);
+    }
+
+    private void open(String link) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(link)));
+        } catch (ActivityNotFoundException e) {
+            toast("No browser found");
+        }
     }
 
     private EditText field(String value, int type) {
@@ -185,8 +301,13 @@ public class MainActivity extends Activity {
     private Button button(String text, View.OnClickListener action) {
         Button b = new Button(this);
         b.setText(text);
+        b.setAllCaps(false);
+        b.setTextSize(15);
+        b.setTextColor(INK);
+        b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        b.setBackground(rounded(14, 0xFFE6EDF7));
         b.setOnClickListener(action);
-        column.addView(b);
+        column.addView(b, row(dp(8)));
         return b;
     }
 

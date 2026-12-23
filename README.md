@@ -1,4 +1,4 @@
-# GAuth WiFi
+# 📶 GAuth WiFi
 
 An Android app for institutes and universities whose firewall asks you to sign in through a
 FortiGate "magic" link (`https://your-portal:1003/fgtauth?...`). It signs you back in after
@@ -7,10 +7,10 @@ the network logs you out.
 If your login page link looks like that, this app is made for your network.
 So far it has been tested on three big (medical, research, engineering) campuses.
 
-- Signs in when Wi-Fi connects, then checks at the interval you choose
-- Optional active hours
-- Works with the screen off
-- No ads, no tracking, no third-party libraries
+- ⚡ Signs in when Wi-Fi connects, then checks at the interval you choose
+- ⏰ Optional active hours
+- 🌙 Works with the screen off
+- 🔒 No ads, no tracking, no third-party libraries
 
 ## Install
 
@@ -38,9 +38,9 @@ Use it only with your own account and where your network's rules allow automatic
 
 Needs JDK 17, Gradle 8.9 and the Android SDK (platform 35): `gradle assembleDebug`.
 
-## Support this app
+## ☕ Like the app? Buy me a coffee
 
-If it saves you some logins, you can send a tip by UPI to **ravi0101@kotakbank**.
+If it saves you some logins, you can send a tip by UPI to **ravi0101@kotakbank** 🙏
 
 ## License
 
